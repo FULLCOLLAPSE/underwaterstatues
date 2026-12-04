@@ -3,6 +3,9 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 
+// Public Turnstile site key (safe to commit). Empty = no captcha widget.
+const TURNSTILE_SITEKEY = '';
+
 const faqs = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const rendered = await Promise.all(faqs.map(async (f) => ({ q: f.data.question, Content: (await render(f)).Content })));
 ---
@@ -25,10 +28,12 @@ const rendered = await Promise.all(faqs.map(async (f) => ({ q: f.data.question, 
     <label><span class="cap">Email</span><input name="email" type="email" required autocomplete="email" /></label>
     <label><span class="cap">Message</span><textarea name="message" required></textarea></label>
     <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+    {TURNSTILE_SITEKEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="auto" data-appearance="interaction-only"></div>}
     <button type="submit" class="cap">Send</button>
     <p class="cap" data-status hidden></p>
   </form>
 
+  {TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   <script>
     // Posts the form without leaving the page. Pass 2 wires /api/contact to a Worker.
     const form = document.querySelector<HTMLFormElement>('form[data-contact]')!;
@@ -41,8 +46,10 @@ const rendered = await Promise.all(faqs.map(async (f) => ({ q: f.data.question, 
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
+        (window as any).turnstile?.reset();
         status.textContent = 'Sent. Thanks — I’ll reply by email.';
       } catch {
+        (window as any).turnstile?.reset();
         status.textContent = 'That didn’t go through. Email hello@underwaterstatues.com instead.';
       }
     });
