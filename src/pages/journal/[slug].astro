@@ -5,6 +5,7 @@ import SectionLabel from '../../components/SectionLabel.astro';
 import ProductTile from '../../components/ProductTile.astro';
 import { getProduct } from '../../lib/products';
 import { fmtDate } from '../../lib/dates';
+import { proseParagraphs } from '../../lib/text';
 
 export async function getStaticPaths() {
   const entries = await getCollection('journal', (e) => !e.data.draft);
@@ -14,7 +15,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const product = entry.data.product ? await getProduct(entry.data.product) : undefined;
-const description = entry.body?.split(/\n\s*\n/)[0]?.slice(0, 160);
+const description = proseParagraphs(entry.body)[0]?.slice(0, 160);
 ---
 <Base title={entry.data.title} description={description}>
   <SectionLabel text="Journal" href="/journal" />
@@ -40,6 +41,13 @@ const description = entry.body?.split(/\n\s*\n/)[0]?.slice(0, 160);
   <script>
     // Prev / next + counter under each photo carousel. Swiping works without this.
     document.querySelectorAll<HTMLElement>('.photos.carousel').forEach((el) => {
+      // Size the frame to the first photo's shape (clamped), so portrait sets aren't
+      // squeezed into a landscape box.
+      const first = el.querySelector('img');
+      const setRatio = () => {
+        if (first?.naturalWidth) el.style.setProperty('--ar', String(Math.min(1.8, Math.max(0.6, first.naturalWidth / first.naturalHeight))));
+      };
+      if (first) { first.complete ? setRatio() : first.addEventListener('load', setRatio); }
       const n = el.children.length;
       if (n < 2) return;
       // A wrapped carousel floats as one unit: carousel + controls inside a wrapper.

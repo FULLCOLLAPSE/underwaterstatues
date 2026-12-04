@@ -30,15 +30,16 @@
           ] },
         { name: 'size', label: 'Size (ignored for full width)', widget: 'select', default: 'm',
           options: [
-            { label: 'Small (quarter width)', value: 's' },
-            { label: 'Medium (40%)', value: 'm' },
-            { label: 'Large (55%)', value: 'l' },
+            { label: 'Small (a third)', value: 's' },
+            { label: 'Medium (45%)', value: 'm' },
+            { label: 'Large (60%)', value: 'l' },
           ] },
       ],
-      pattern: /^<img class="wrap-(left|right|full) size-(s|m|l)" src="([^"]*)" alt="([^"]*)">$/,
+      // No ^…$ anchors: still recognised if it ever ends up mid-sentence.
+      pattern: /<img class="wrap-(left|right|full) size-(s|m|l)" src="([^"]*)" alt="([^"]*)">/,
       fromBlock: (m) => ({ align: m[1], size: m[2], image: m[3], alt: m[4] }),
       toBlock: (o) => `\n\n<img class="wrap-${o.align || 'left'} size-${o.size || 'm'}" src="${o.image || ''}" alt="${(o.alt || '').replace(/"/g, '&quot;')}">\n\n`,
-      toPreview: (o) => `<img src="${o.image || ''}" alt="" style="float:${o.align === 'right' ? 'right' : o.align === 'full' ? 'none' : 'left'};width:${o.align === 'full' ? '100%' : { s: '25%', m: '40%', l: '55%' }[o.size || 'm']};margin:4px 16px">`,
+      toPreview: (o) => `<img src="${o.image || ''}" alt="" style="float:${o.align === 'right' ? 'right' : o.align === 'full' ? 'none' : 'left'};width:${o.align === 'full' ? '100%' : { s: '33%', m: '45%', l: '60%' }[o.size || 'm']};margin:4px 16px">`,
     });
 
     // "Photos": pick as many photos as you like in one go and lay them out as a
@@ -58,9 +59,9 @@
           ] },
         { name: 'size', label: 'Carousel size (when wrapped)', widget: 'select', default: 'm',
           options: [
-            { label: 'Small (quarter width)', value: 's' },
-            { label: 'Medium (40%)', value: 'm' },
-            { label: 'Large (55%)', value: 'l' },
+            { label: 'Small (a third)', value: 's' },
+            { label: 'Medium (45%)', value: 'm' },
+            { label: 'Large (60%)', value: 'l' },
           ] },
         { name: 'cols', label: 'Layout', widget: 'select', default: 'carousel',
           options: [
@@ -70,7 +71,8 @@
             { label: '3 across', value: '3' },
           ] },
       ],
-      pattern: /^<div class="photos (carousel|cols-[123])(?: wrap-(left|right) size-(s|m|l))?">(.*)<\/div>$/,
+      // No ^…$ anchors, lazy match: recognised even if it sits inside a sentence.
+      pattern: /<div class="photos (carousel|cols-[123])(?: wrap-(left|right) size-(s|m|l))?">(.*?)<\/div>/,
       fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), align: m[2] || 'full', size: m[3] || 'm', images: [...m[4].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
       toBlock: (o) => `\n\n<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + (o.size || 'm') : '') : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>\n\n`,
       toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${/^[123]$/.test(o.cols) ? o.cols : 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,

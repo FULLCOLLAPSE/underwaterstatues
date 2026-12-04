@@ -6,6 +6,7 @@ import ProductTile from '../components/ProductTile.astro';
 import JournalRow from '../components/JournalRow.astro';
 import { getProducts, getProduct, STORE_URL } from '../lib/products';
 import { fmtDate } from '../lib/dates';
+import { proseParagraphs } from '../lib/text';
 
 const entries = (await getCollection('journal', (e) => !e.data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -15,8 +16,7 @@ const hero = entries.find((e) => e.data.featured && e.data.product);
 const heroProduct = hero?.data.product ? await getProduct(hero.data.product) : undefined;
 
 // Excerpt: the first two paragraphs of the entry body, ellipsis on the second.
-const paras = (hero?.body ?? '').split(/\n\s*\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('!') && !s.startsWith('#'));
-const excerpt = paras.slice(0, 2);
+const excerpt = proseParagraphs(hero?.body).slice(0, 2);
 if (excerpt[1]) excerpt[1] = excerpt[1].replace(/[.!?]?$/, '…');
 
 const products = (await getProducts()).filter((p) => p.permalink !== heroProduct?.permalink).slice(0, 3);

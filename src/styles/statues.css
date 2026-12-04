@@ -109,11 +109,11 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose img { margin: 24px 0; width: 100%; height: auto; }
 .prose.wide { max-width: none; }
 .prose img.float { float: left; width: 33%; max-width: 640px; margin: 6px 32px 24px 0; }
-.prose img.wrap-left, .prose img.wrap-right { width: 40%; margin-top: 6px; margin-bottom: 16px; }
+.prose img.wrap-left, .prose img.wrap-right { width: 45%; margin-top: 6px; margin-bottom: 16px; }
 .prose img.wrap-left { float: left; margin-left: 0; margin-right: 32px; }
 .prose img.wrap-right { float: right; margin-right: 0; margin-left: 32px; }
-.prose img.size-s { width: 25%; }
-.prose img.size-l { width: 55%; }
+.prose img.size-s { width: 33%; }
+.prose img.size-l { width: 60%; }
 .prose img.wrap-full { float: none; clear: both; width: 100%; }
 .prose .photos { display: grid; gap: 16px; margin: 24px 0; clear: both; grid-template-columns: 1fr; }
 .prose .photos.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -121,11 +121,11 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose .photos img { margin: 0; width: 100%; height: auto; }
 .prose .photos.carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .prose .photos.carousel::-webkit-scrollbar { display: none; }
-.prose .photos.carousel img { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 3 / 2; object-fit: contain; }
-.prose .photos.carousel.wrap-left, .prose .carousel-wrap.wrap-left { float: left; clear: none; width: 40%; margin: 6px 32px 16px 0; }
-.prose .photos.carousel.wrap-right, .prose .carousel-wrap.wrap-right { float: right; clear: none; width: 40%; margin: 6px 0 16px 32px; }
-.prose .photos.carousel.size-s, .prose .carousel-wrap.size-s { width: 25%; }
-.prose .photos.carousel.size-l, .prose .carousel-wrap.size-l { width: 55%; }
+.prose .photos.carousel img { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: var(--ar, 3 / 2); object-fit: contain; }
+.prose .photos.carousel.wrap-left, .prose .carousel-wrap.wrap-left { float: left; clear: none; width: 45%; margin: 6px 32px 16px 0; }
+.prose .photos.carousel.wrap-right, .prose .carousel-wrap.wrap-right { float: right; clear: none; width: 45%; margin: 6px 0 16px 32px; }
+.prose .photos.carousel.size-s, .prose .carousel-wrap.size-s { width: 33%; }
+.prose .photos.carousel.size-l, .prose .carousel-wrap.size-l { width: 60%; }
 .prose .carousel-wrap .photos.carousel { margin: 0; }
 .carousel-wrap .carousel-ctl { margin: 12px 0 0; }
 .carousel-ctl { display: flex; gap: 24px; margin: -12px 0 24px; }
