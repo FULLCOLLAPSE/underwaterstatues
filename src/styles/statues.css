@@ -122,6 +122,12 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose .photos.carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .prose .photos.carousel::-webkit-scrollbar { display: none; }
 .prose .photos.carousel img { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 3 / 2; object-fit: contain; }
+.prose .photos.carousel.wrap-left, .prose .carousel-wrap.wrap-left { float: left; clear: none; width: 40%; margin: 6px 32px 16px 0; }
+.prose .photos.carousel.wrap-right, .prose .carousel-wrap.wrap-right { float: right; clear: none; width: 40%; margin: 6px 0 16px 32px; }
+.prose .photos.carousel.size-s, .prose .carousel-wrap.size-s { width: 25%; }
+.prose .photos.carousel.size-l, .prose .carousel-wrap.size-l { width: 55%; }
+.prose .carousel-wrap .photos.carousel { margin: 0; }
+.carousel-wrap .carousel-ctl { margin: 12px 0 0; }
 .carousel-ctl { display: flex; gap: 24px; margin: -12px 0 24px; }
 .carousel-ctl button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; color: var(--fg); cursor: pointer; }
 .carousel-ctl button:hover { text-decoration: underline; }
@@ -176,5 +182,6 @@ footer.site .links { display: flex; gap: 32px; }
   .entry { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .prose img.float { float: none; width: 100%; margin: 0 0 24px; }
   .prose .photos.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prose .photos.carousel.wrap-left, .prose .photos.carousel.wrap-right, .prose .carousel-wrap.wrap-left, .prose .carousel-wrap.wrap-right { float: none; width: 100%; margin: 24px 0; }
   .prose img.wrap-left, .prose img.wrap-right { float: none; width: 100%; margin: 24px 0; }
 }

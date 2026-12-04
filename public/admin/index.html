@@ -47,6 +47,19 @@
       icon: 'photo_library',
       fields: [
         { name: 'images', label: 'Photos', widget: 'image', multiple: true },
+        { name: 'align', label: 'Carousel placement', widget: 'select', default: 'full',
+          hint: 'Only for the carousel layout.',
+          options: [
+            { label: 'Full width', value: 'full' },
+            { label: 'Left, text wraps on the right', value: 'left' },
+            { label: 'Right, text wraps on the left', value: 'right' },
+          ] },
+        { name: 'size', label: 'Carousel size (when wrapped)', widget: 'select', default: 'm',
+          options: [
+            { label: 'Small (quarter width)', value: 's' },
+            { label: 'Medium (40%)', value: 'm' },
+            { label: 'Large (55%)', value: 'l' },
+          ] },
         { name: 'cols', label: 'Layout', widget: 'select', default: 'carousel',
           options: [
             { label: 'Carousel (swipe / arrows)', value: 'carousel' },
@@ -55,9 +68,9 @@
             { label: '3 across', value: '3' },
           ] },
       ],
-      pattern: /^<div class="photos (carousel|cols-[123])">(.*)<\/div>$/,
-      fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), images: [...m[2].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
-      toBlock: (o) => `<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>`,
+      pattern: /^<div class="photos (carousel|cols-[123])(?: wrap-(left|right) size-(s|m|l))?">(.*)<\/div>$/,
+      fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), align: m[2] || 'full', size: m[3] || 'm', images: [...m[4].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
+      toBlock: (o) => `<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + (o.size || 'm') : '') : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>`,
       toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${/^[123]$/.test(o.cols) ? o.cols : 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
     });
   </script>

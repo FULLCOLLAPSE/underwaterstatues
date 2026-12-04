@@ -42,10 +42,20 @@ const description = entry.body?.split(/\n\s*\n/)[0]?.slice(0, 160);
     document.querySelectorAll<HTMLElement>('.photos.carousel').forEach((el) => {
       const n = el.children.length;
       if (n < 2) return;
+      // A wrapped carousel floats as one unit: carousel + controls inside a wrapper.
+      const floatCls = [...el.classList].filter((c) => /^(wrap-(left|right)|size-[sml])$/.test(c));
+      let host: HTMLElement = el;
+      if (floatCls.length) {
+        host = document.createElement('div');
+        host.className = ['carousel-wrap', ...floatCls].join(' ');
+        el.before(host);
+        host.append(el);
+        el.classList.remove(...floatCls);
+      }
       const ctl = document.createElement('div');
       ctl.className = 'carousel-ctl cap';
       ctl.innerHTML = '<button type="button" data-d="-1">Prev</button><span></span><button type="button" data-d="1">Next</button>';
-      el.after(ctl);
+      host.append(ctl);
       const count = ctl.querySelector('span')!;
       const idx = () => Math.round(el.scrollLeft / (el.clientWidth + 16));
       const show = () => { count.textContent = `${idx() + 1} / ${n}`; };
