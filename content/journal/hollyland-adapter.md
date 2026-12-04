@@ -1,6 +1,6 @@
 ---
 title: The Hollyland Mount
-date: 2026-08-14
+date: 2026-12-04
 product: hollyland-adapter
 featured: false
 cover: /images/journal/Hollyland_Hero.webp
