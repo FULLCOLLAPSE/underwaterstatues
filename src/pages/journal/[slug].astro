@@ -37,4 +37,24 @@ const description = entry.body?.split(/\n\s*\n/)[0]?.slice(0, 160);
       </div>
     )}
   </section>
+  <script>
+    // Prev / next + counter under each photo carousel. Swiping works without this.
+    document.querySelectorAll<HTMLElement>('.photos.carousel').forEach((el) => {
+      const n = el.children.length;
+      if (n < 2) return;
+      const ctl = document.createElement('div');
+      ctl.className = 'carousel-ctl cap';
+      ctl.innerHTML = '<button type="button" data-d="-1">Prev</button><span></span><button type="button" data-d="1">Next</button>';
+      el.after(ctl);
+      const count = ctl.querySelector('span')!;
+      const idx = () => Math.round(el.scrollLeft / (el.clientWidth + 16));
+      const show = () => { count.textContent = `${idx() + 1} / ${n}`; };
+      el.addEventListener('scroll', show, { passive: true });
+      ctl.addEventListener('click', (e) => {
+        const d = Number((e.target as HTMLElement).dataset.d);
+        if (d) el.scrollTo({ left: (idx() + d) * (el.clientWidth + 16), behavior: 'smooth' });
+      });
+      show();
+    });
+  </script>
 </Base>

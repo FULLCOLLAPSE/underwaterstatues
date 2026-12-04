@@ -43,21 +43,22 @@
     // stack or as 2 / 3 across.
     CMS.registerEditorComponent({
       id: 'photo-set',
-      label: 'Photos (several at once)',
+      label: 'Photos (carousel or grid)',
       icon: 'photo_library',
       fields: [
         { name: 'images', label: 'Photos', widget: 'image', multiple: true },
-        { name: 'cols', label: 'Layout', widget: 'select', default: '2',
+        { name: 'cols', label: 'Layout', widget: 'select', default: 'carousel',
           options: [
+            { label: 'Carousel (swipe / arrows)', value: 'carousel' },
             { label: 'Stacked, one per row', value: '1' },
             { label: '2 across', value: '2' },
             { label: '3 across', value: '3' },
           ] },
       ],
-      pattern: /^<div class="photos cols-(1|2|3)">(.*)<\/div>$/,
-      fromBlock: (m) => ({ cols: m[1], images: [...m[2].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
-      toBlock: (o) => `<div class="photos cols-${o.cols || '2'}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>`,
-      toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${o.cols || 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
+      pattern: /^<div class="photos (carousel|cols-[123])">(.*)<\/div>$/,
+      fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), images: [...m[2].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
+      toBlock: (o) => `<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>`,
+      toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${/^[123]$/.test(o.cols) ? o.cols : 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
     });
   </script>
 </body>

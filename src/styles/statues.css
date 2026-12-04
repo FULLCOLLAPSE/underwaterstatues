@@ -119,6 +119,12 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose .photos.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .prose .photos.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .prose .photos img { margin: 0; width: 100%; height: auto; }
+.prose .photos.carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.prose .photos.carousel::-webkit-scrollbar { display: none; }
+.prose .photos.carousel img { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 3 / 2; object-fit: contain; }
+.carousel-ctl { display: flex; gap: 24px; margin: -12px 0 24px; }
+.carousel-ctl button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; color: var(--fg); cursor: pointer; }
+.carousel-ctl button:hover { text-decoration: underline; }
 .prose::after { content: ""; display: block; clear: both; }
 .prose a { text-decoration: underline; }
 .entry-head { padding: var(--pad); display: flex; flex-direction: column; gap: 16px; }
