@@ -11,6 +11,8 @@
 <body>
   <script src="https://unpkg.com/@sveltia/cms@0.248.0/dist/sveltia-cms.js"></script>
   <script>
+    // Both buttons wrap their output in blank lines so the result is always its own
+    // block, even if the cursor was in the middle of a sentence.
     // "Image with text wrap": inserts a plain <img> with a class the site's CSS
     // understands. Left/right = text flows around it; full = its own row.
     CMS.registerEditorComponent({
@@ -35,7 +37,7 @@
       ],
       pattern: /^<img class="wrap-(left|right|full) size-(s|m|l)" src="([^"]*)" alt="([^"]*)">$/,
       fromBlock: (m) => ({ align: m[1], size: m[2], image: m[3], alt: m[4] }),
-      toBlock: (o) => `<img class="wrap-${o.align || 'left'} size-${o.size || 'm'}" src="${o.image || ''}" alt="${(o.alt || '').replace(/"/g, '&quot;')}">`,
+      toBlock: (o) => `\n\n<img class="wrap-${o.align || 'left'} size-${o.size || 'm'}" src="${o.image || ''}" alt="${(o.alt || '').replace(/"/g, '&quot;')}">\n\n`,
       toPreview: (o) => `<img src="${o.image || ''}" alt="" style="float:${o.align === 'right' ? 'right' : o.align === 'full' ? 'none' : 'left'};width:${o.align === 'full' ? '100%' : { s: '25%', m: '40%', l: '55%' }[o.size || 'm']};margin:4px 16px">`,
     });
 
@@ -70,7 +72,7 @@
       ],
       pattern: /^<div class="photos (carousel|cols-[123])(?: wrap-(left|right) size-(s|m|l))?">(.*)<\/div>$/,
       fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), align: m[2] || 'full', size: m[3] || 'm', images: [...m[4].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
-      toBlock: (o) => `<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + (o.size || 'm') : '') : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>`,
+      toBlock: (o) => `\n\n<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + (o.size || 'm') : '') : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>\n\n`,
       toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${/^[123]$/.test(o.cols) ? o.cols : 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
     });
   </script>
