@@ -18,7 +18,7 @@
       label: 'Image with text wrap',
       icon: 'image',
       fields: [
-        { name: 'image', label: 'Photo', widget: 'image' },
+        { name: 'image', label: 'Photo', widget: 'image', multiple: false },
         { name: 'alt', label: 'Description (for screen readers)', widget: 'string', required: false },
         { name: 'align', label: 'Placement', widget: 'select', default: 'left',
           options: [
@@ -37,6 +37,27 @@
       fromBlock: (m) => ({ align: m[1], size: m[2], image: m[3], alt: m[4] }),
       toBlock: (o) => `<img class="wrap-${o.align || 'left'} size-${o.size || 'm'}" src="${o.image || ''}" alt="${(o.alt || '').replace(/"/g, '&quot;')}">`,
       toPreview: (o) => `<img src="${o.image || ''}" alt="" style="float:${o.align === 'right' ? 'right' : o.align === 'full' ? 'none' : 'left'};width:${o.align === 'full' ? '100%' : { s: '25%', m: '40%', l: '55%' }[o.size || 'm']};margin:4px 16px">`,
+    });
+
+    // "Photos": pick as many photos as you like in one go and lay them out as a
+    // stack or as 2 / 3 across.
+    CMS.registerEditorComponent({
+      id: 'photo-set',
+      label: 'Photos (several at once)',
+      icon: 'photo_library',
+      fields: [
+        { name: 'images', label: 'Photos', widget: 'image', multiple: true },
+        { name: 'cols', label: 'Layout', widget: 'select', default: '2',
+          options: [
+            { label: 'Stacked, one per row', value: '1' },
+            { label: '2 across', value: '2' },
+            { label: '3 across', value: '3' },
+          ] },
+      ],
+      pattern: /^<div class="photos cols-(1|2|3)">(.*)<\/div>$/,
+      fromBlock: (m) => ({ cols: m[1], images: [...m[2].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
+      toBlock: (o) => `<div class="photos cols-${o.cols || '2'}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>`,
+      toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${o.cols || 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
     });
   </script>
 </body>

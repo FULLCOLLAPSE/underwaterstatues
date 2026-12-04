@@ -115,6 +115,10 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose img.size-s { width: 25%; }
 .prose img.size-l { width: 55%; }
 .prose img.wrap-full { float: none; clear: both; width: 100%; }
+.prose .photos { display: grid; gap: 16px; margin: 24px 0; clear: both; grid-template-columns: 1fr; }
+.prose .photos.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prose .photos.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prose .photos img { margin: 0; width: 100%; height: auto; }
 .prose::after { content: ""; display: block; clear: both; }
 .prose a { text-decoration: underline; }
 .entry-head { padding: var(--pad); display: flex; flex-direction: column; gap: 16px; }
@@ -165,5 +169,6 @@ footer.site .links { display: flex; gap: 32px; }
   .row { grid-template-columns: 1fr; gap: 8px; }
   .entry { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .prose img.float { float: none; width: 100%; margin: 0 0 24px; }
+  .prose .photos.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose img.wrap-left, .prose img.wrap-right { float: none; width: 100%; margin: 24px 0; }
 }

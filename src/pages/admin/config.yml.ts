@@ -36,6 +36,7 @@ export const GET: APIRoute = async () => {
       default: {
         config: {
           max_file_size: 26214400,
+          multiple: true, // photo pickers accept many files at once
           transformations: {},
         },
       },
@@ -69,7 +70,7 @@ export const GET: APIRoute = async () => {
             hint: 'The newest ticked entry that has a product fills the big homepage section.',
           },
           {
-            name: 'cover', label: 'Cover photo', widget: 'image', required: false,
+            name: 'cover', label: 'Cover photo', widget: 'image', required: false, multiple: false,
             hint: 'Square, 1600 × 1600. Shown at the top of the entry.',
           },
           {
@@ -78,7 +79,7 @@ export const GET: APIRoute = async () => {
           },
           {
             name: 'body', label: 'Text', widget: 'markdown',
-            hint: 'The first two paragraphs appear on the homepage when this entry is featured. For text that wraps around a photo, use Insert → Image with text wrap.',
+            hint: 'The first two paragraphs appear on the homepage when this entry is featured. Insert → Photos adds several at once; Insert → Image with text wrap floats one beside the text.',
           },
         ],
       },
@@ -111,7 +112,7 @@ export const GET: APIRoute = async () => {
             preview_path: 'about',
             fields: [
               { name: 'title', label: 'Heading', widget: 'string' },
-              { name: 'image', label: 'Photo', widget: 'image', required: false, media_folder: '/public/images/about', public_folder: '/images/about' },
+              { name: 'image', label: 'Photo', widget: 'image', required: false, multiple: false, media_folder: '/public/images/about', public_folder: '/images/about' },
               { name: 'imageAlt', label: 'Photo description', widget: 'string', required: false, hint: 'For screen readers. One sentence.' },
               { name: 'body', label: 'Text', widget: 'markdown' },
             ],
