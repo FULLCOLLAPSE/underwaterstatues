@@ -10,5 +10,34 @@
 </head>
 <body>
   <script src="https://unpkg.com/@sveltia/cms@0.248.0/dist/sveltia-cms.js"></script>
+  <script>
+    // "Image with text wrap": inserts a plain <img> with a class the site's CSS
+    // understands. Left/right = text flows around it; full = its own row.
+    CMS.registerEditorComponent({
+      id: 'wrap-image',
+      label: 'Image with text wrap',
+      icon: 'image',
+      fields: [
+        { name: 'image', label: 'Photo', widget: 'image' },
+        { name: 'alt', label: 'Description (for screen readers)', widget: 'string', required: false },
+        { name: 'align', label: 'Placement', widget: 'select', default: 'left',
+          options: [
+            { label: 'Left, text wraps on the right', value: 'left' },
+            { label: 'Right, text wraps on the left', value: 'right' },
+            { label: 'Full width, no wrap', value: 'full' },
+          ] },
+        { name: 'size', label: 'Size (ignored for full width)', widget: 'select', default: 'm',
+          options: [
+            { label: 'Small (quarter width)', value: 's' },
+            { label: 'Medium (40%)', value: 'm' },
+            { label: 'Large (55%)', value: 'l' },
+          ] },
+      ],
+      pattern: /^<img class="wrap-(left|right|full) size-(s|m|l)" src="([^"]*)" alt="([^"]*)">$/,
+      fromBlock: (m) => ({ align: m[1], size: m[2], image: m[3], alt: m[4] }),
+      toBlock: (o) => `<img class="wrap-${o.align || 'left'} size-${o.size || 'm'}" src="${o.image || ''}" alt="${(o.alt || '').replace(/"/g, '&quot;')}">`,
+      toPreview: (o) => `<img src="${o.image || ''}" alt="" style="float:${o.align === 'right' ? 'right' : o.align === 'full' ? 'none' : 'left'};width:${o.align === 'full' ? '100%' : { s: '25%', m: '40%', l: '55%' }[o.size || 'm']};margin:4px 16px">`,
+    });
+  </script>
 </body>
 </html>

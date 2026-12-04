@@ -29,12 +29,14 @@ export const GET: APIRoute = async () => {
     logo: { src: '/admin/logo.svg?v=2', show_in_header: true },
     media_folder: 'public/images/journal',
     public_folder: '/images/journal',
-    // Photos dropped in are resized to 1600px wide and converted to WebP before upload.
+    // Photos are uploaded exactly as they are (JPEG stays JPEG; the editor can only
+    // convert to WebP, so conversion is off). Oversize photos are scaled down at
+    // build time instead — see scripts/shrink-images.mjs. Export JPEGs, not HEIC.
     media_libraries: {
       default: {
         config: {
           max_file_size: 26214400,
-          transformations: { raster_image: { format: 'webp', quality: 82, width: 1600, height: 4000 } },
+          transformations: {},
         },
       },
     },
@@ -76,7 +78,7 @@ export const GET: APIRoute = async () => {
           },
           {
             name: 'body', label: 'Text', widget: 'markdown',
-            hint: 'The first two paragraphs appear on the homepage when this entry is featured. Drag photos straight in.',
+            hint: 'The first two paragraphs appear on the homepage when this entry is featured. For text that wraps around a photo, use Insert → Image with text wrap.',
           },
         ],
       },
