@@ -36,7 +36,7 @@ const description = proseParagraphs(entry.body)[0]?.slice(0, 160);
       const n = el.children.length;
       if (n < 2) return;
       // A wrapped carousel floats as one unit: carousel + controls inside a wrapper.
-      const floatCls = [...el.classList].filter((c) => /^(wrap-(left|right)|size-[sml])$/.test(c));
+      const floatCls = [...el.classList].filter((c) => /^(wrap-(left|right)|size-(xs|s|m|l|xl))$/.test(c));
       let host: HTMLElement = el;
       if (floatCls.length) {
         host = document.createElement('div');

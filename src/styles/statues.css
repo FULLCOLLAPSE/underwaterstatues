@@ -112,8 +112,10 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose img.wrap-left, .prose img.wrap-right { width: 45%; margin-top: 6px; margin-bottom: 16px; }
 .prose img.wrap-left { float: left; margin-left: 0; margin-right: 32px; }
 .prose img.wrap-right { float: right; margin-right: 0; margin-left: 32px; }
+.prose img.size-xs { width: 25%; }
 .prose img.size-s { width: 33%; }
 .prose img.size-l { width: 60%; }
+.prose img.size-xl { width: 75%; }
 .prose img.wrap-full { float: none; clear: both; width: 100%; }
 .prose .photos { display: grid; gap: 16px; margin: 24px 0; clear: both; grid-template-columns: 1fr; }
 .prose .photos.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -124,8 +126,10 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose .photos.carousel img { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: var(--ar, 3 / 2); object-fit: contain; }
 .prose .photos.carousel.wrap-left, .prose .carousel-wrap.wrap-left { float: left; clear: none; width: 45%; margin: 6px 32px 16px 0; }
 .prose .photos.carousel.wrap-right, .prose .carousel-wrap.wrap-right { float: right; clear: none; width: 45%; margin: 6px 0 16px 32px; }
+.prose .photos.carousel.size-xs, .prose .carousel-wrap.size-xs { width: 25%; }
 .prose .photos.carousel.size-s, .prose .carousel-wrap.size-s { width: 33%; }
 .prose .photos.carousel.size-l, .prose .carousel-wrap.size-l { width: 60%; }
+.prose .photos.carousel.size-xl, .prose .carousel-wrap.size-xl { width: 75%; }
 .prose .carousel-wrap .photos.carousel { margin: 0; }
 .carousel-wrap .carousel-ctl { margin: 12px 0 0; }
 .carousel-ctl { display: flex; justify-content: space-between; align-items: center; margin: -12px 0 24px; }
@@ -145,7 +149,7 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .entry-page h1 { font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin: -4px 0 0; }
 .entry-page .entry-date { display: block; margin: 16px 0 28px; }
 .entry-page .prose { padding: 0; max-width: none; }
-.entry-cover { float: right; width: 50%; height: auto; margin: 0 0 var(--pad) var(--pad); background: #fff; }
+.entry-cover { float: right; width: 33.333%; height: auto; margin: 0 0 var(--pad) var(--pad); background: #fff; }
 .entry-head { padding: var(--pad); display: flex; flex-direction: column; gap: 16px; }
 .entry-head h1 { font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin: 0; max-width: 720px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--fg); }
