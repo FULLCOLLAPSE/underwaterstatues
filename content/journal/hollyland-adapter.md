@@ -11,7 +11,7 @@ The Hollyland adapter came about – like many Underwater Statues designs – ou
 
 
 
-<div class="photos carousel wrap-left size-20"><img src="/images/journal/Hollyland00007.jpg" alt=""><img src="/images/journal/Hollyland00008.jpg" alt=""></div>
+<div class="photos carousel wrap-left size-20" data-caption="This is not a real solution"><img src="/images/journal/Hollyland00007.jpg" alt=""><img src="/images/journal/Hollyland00008.jpg" alt=""></div>
 
 
 
