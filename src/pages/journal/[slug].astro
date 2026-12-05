@@ -18,12 +18,9 @@ const description = proseParagraphs(entry.body)[0]?.slice(0, 160);
   <SectionLabel text="Journal" href="/journal" />
   <div class="rule"></div>
   <section class="entry-page">
-    <div class="entry-head">
-      <span class="cap">{fmtDate(entry.data.date)}</span>
-      <h1>{entry.data.title}</h1>
-    </div>
-    {entry.data.cover && <><div class="rule"></div><img class="entry-cover" src={entry.data.cover} alt="" /></>}
-    <div class="rule"></div>
+    {entry.data.cover && <img class="entry-cover" src={entry.data.cover} alt="" />}
+    <h1>{entry.data.title}</h1>
+    <span class="cap entry-date">{fmtDate(entry.data.date)}</span>
     <article class="prose"><Content /></article>
   </section>
   <script>
