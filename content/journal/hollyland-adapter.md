@@ -20,3 +20,5 @@ Sure, you can buy Hollyland's _"Hollyland Screw Fitting for Mars 300_ _Transmitt
 Enter the Hollyland Adapter. To solve for this but keep things nice and tidy the 3D Printer was fired up and about elevendy-million (a real number) failed iterations later; a proper, solid fitting, no play what-so-ever solution was made! 
 
 So if the MiniLock is one half, the Hollyland Adapter is the other. Made of super-tough PA-12 Nylon and dyed black to blend in with the rest of your EQ. It's a product for the niche-est of niche-y-est niches but for those that it share the problem, well you have found your solution!
+
+The Hollyland adapter is made of PA12 nylon and dyed black using HP’s MJF additive manufacturing technology. Why MJF? HP’s MJF technology allows for tighter tolerances than a more universal solution like SLS, both are particularly good solutions for PA 12, but the Hollyland MiniLock requires supertight tolerances to give a lock tight fit. It’s rock solid, built to last, it’s a single part, (Not counting the two 3 mm buttonhead screws) and keeps things secure while keeping it clean to keep you looking professional.
