@@ -15,6 +15,11 @@
     // block, even if the cursor was in the middle of a sentence.
     // "Image with text wrap": inserts a plain <img> with a class the site's CSS
     // understands. Left/right = text flows around it; full = its own row.
+    // Size dropdown: 10% to 100% in steps of 10. Older entries used xs/s/m/l/xl; map them to the nearest step.
+    const SIZE_OPTIONS = [10,20,30,40,50,60,70,80,90,100].map((n) => ({ label: n + '%', value: String(n) }));
+    const LEGACY = { xs: '30', s: '30', m: '50', l: '60', xl: '80' };
+    const norm = (v) => LEGACY[v] || v || '50';
+
     CMS.registerEditorComponent({
       id: 'wrap-image',
       label: 'Image with text wrap',
@@ -28,20 +33,14 @@
             { label: 'Right, text wraps on the left', value: 'right' },
             { label: 'Full width, no wrap', value: 'full' },
           ] },
-        { name: 'size', label: 'Size (ignored for full width)', widget: 'select', default: 'm',
-          options: [
-            { label: 'Extra small (25%)', value: 'xs' },
-            { label: 'Small (a third)', value: 's' },
-            { label: 'Medium (45%)', value: 'm' },
-            { label: 'Large (60%)', value: 'l' },
-            { label: 'Extra large (75%)', value: 'xl' },
-          ] },
+        { name: 'size', label: 'Size (ignored for full width)', widget: 'select', default: '50',
+          options: SIZE_OPTIONS },
       ],
       // No ^…$ anchors: still recognised if it ever ends up mid-sentence.
-      pattern: /<img class="wrap-(left|right|full) size-(xs|s|m|l|xl)" src="([^"]*)" alt="([^"]*)">/,
-      fromBlock: (m) => ({ align: m[1], size: m[2], image: m[3], alt: m[4] }),
-      toBlock: (o) => `\n\n<img class="wrap-${o.align || 'left'} size-${o.size || 'm'}" src="${o.image || ''}" alt="${(o.alt || '').replace(/"/g, '&quot;')}">\n\n`,
-      toPreview: (o) => `<img src="${o.image || ''}" alt="" style="float:${o.align === 'right' ? 'right' : o.align === 'full' ? 'none' : 'left'};width:${o.align === 'full' ? '100%' : { s: '33%', m: '45%', l: '60%' }[o.size || 'm']};margin:4px 16px">`,
+      pattern: /<img class="wrap-(left|right|full) size-(\d+|xs|s|m|l|xl)" src="([^"]*)" alt="([^"]*)">/,
+      fromBlock: (m) => ({ align: m[1], size: norm(m[2]), image: m[3], alt: m[4] }),
+      toBlock: (o) => `\n\n<img class="wrap-${o.align || 'left'} size-${norm(o.size)}" src="${o.image || ''}" alt="${(o.alt || '').replace(/"/g, '&quot;')}">\n\n`,
+      toPreview: (o) => `<img src="${o.image || ''}" alt="" style="float:${o.align === 'right' ? 'right' : o.align === 'full' ? 'none' : 'left'};width:${o.align === 'full' ? '100%' : norm(o.size) + '%'};margin:4px 16px">`,
     });
 
     // "Photos": pick as many photos as you like in one go and lay them out as a
@@ -59,14 +58,8 @@
             { label: 'Left, text wraps on the right', value: 'left' },
             { label: 'Right, text wraps on the left', value: 'right' },
           ] },
-        { name: 'size', label: 'Carousel size (when wrapped)', widget: 'select', default: 'm',
-          options: [
-            { label: 'Extra small (25%)', value: 'xs' },
-            { label: 'Small (a third)', value: 's' },
-            { label: 'Medium (45%)', value: 'm' },
-            { label: 'Large (60%)', value: 'l' },
-            { label: 'Extra large (75%)', value: 'xl' },
-          ] },
+        { name: 'size', label: 'Carousel size (when wrapped)', widget: 'select', default: '50',
+          options: SIZE_OPTIONS },
         { name: 'cols', label: 'Layout', widget: 'select', default: 'carousel',
           options: [
             { label: 'Carousel (swipe / arrows)', value: 'carousel' },
@@ -76,9 +69,9 @@
           ] },
       ],
       // No ^…$ anchors, lazy match: recognised even if it sits inside a sentence.
-      pattern: /<div class="photos (carousel|cols-[123])(?: wrap-(left|right) size-(xs|s|m|l|xl))?">(.*?)<\/div>/,
-      fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), align: m[2] || 'full', size: m[3] || 'm', images: [...m[4].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
-      toBlock: (o) => `\n\n<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + (o.size || 'm') : '') : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>\n\n`,
+      pattern: /<div class="photos (carousel|cols-[123])(?: wrap-(left|right) size-(\d+|xs|s|m|l|xl))?">(.*?)<\/div>/,
+      fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), align: m[2] || 'full', size: norm(m[3]), images: [...m[4].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
+      toBlock: (o) => `\n\n<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + norm(o.size) : '') : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>\n\n`,
       toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${/^[123]$/.test(o.cols) ? o.cols : 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
     });
   </script>

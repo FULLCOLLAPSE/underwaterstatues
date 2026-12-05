@@ -116,6 +116,16 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose img.size-s { width: 33%; }
 .prose img.size-l { width: 60%; }
 .prose img.size-xl { width: 75%; }
+.prose img.size-10 { width: 10%; }
+.prose img.size-20 { width: 20%; }
+.prose img.size-30 { width: 30%; }
+.prose img.size-40 { width: 40%; }
+.prose img.size-50 { width: 50%; }
+.prose img.size-60 { width: 60%; }
+.prose img.size-70 { width: 70%; }
+.prose img.size-80 { width: 80%; }
+.prose img.size-90 { width: 90%; }
+.prose img.size-100 { width: 100%; }
 .prose img.wrap-full { float: none; clear: both; width: 100%; }
 .prose .photos { display: grid; gap: 16px; margin: 24px 0; clear: both; grid-template-columns: 1fr; }
 .prose .photos.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -130,6 +140,16 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose .photos.carousel.size-s, .prose .carousel-wrap.size-s { width: 33%; }
 .prose .photos.carousel.size-l, .prose .carousel-wrap.size-l { width: 60%; }
 .prose .photos.carousel.size-xl, .prose .carousel-wrap.size-xl { width: 75%; }
+.prose .photos.carousel.size-10, .prose .carousel-wrap.size-10 { width: 10%; }
+.prose .photos.carousel.size-20, .prose .carousel-wrap.size-20 { width: 20%; }
+.prose .photos.carousel.size-30, .prose .carousel-wrap.size-30 { width: 30%; }
+.prose .photos.carousel.size-40, .prose .carousel-wrap.size-40 { width: 40%; }
+.prose .photos.carousel.size-50, .prose .carousel-wrap.size-50 { width: 50%; }
+.prose .photos.carousel.size-60, .prose .carousel-wrap.size-60 { width: 60%; }
+.prose .photos.carousel.size-70, .prose .carousel-wrap.size-70 { width: 70%; }
+.prose .photos.carousel.size-80, .prose .carousel-wrap.size-80 { width: 80%; }
+.prose .photos.carousel.size-90, .prose .carousel-wrap.size-90 { width: 90%; }
+.prose .photos.carousel.size-100, .prose .carousel-wrap.size-100 { width: 100%; }
 .prose .carousel-wrap .photos.carousel { margin: 0; }
 .carousel-wrap .carousel-ctl { margin: 12px 0 0; }
 .carousel-ctl { display: flex; justify-content: space-between; align-items: center; margin: -12px 0 24px; }
