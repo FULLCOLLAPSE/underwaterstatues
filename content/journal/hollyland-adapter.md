@@ -4,7 +4,7 @@ date: 2026-12-04
 product: hollyland-adapter
 featured: false
 cover: /images/journal/Hollyland_Hero.webp
-draft: true
+draft: false
 ---
 
 The Hollyland adapter came about – like many Underwater Statues designs – out of the frustration of a lack of any available, competent, solutions to mounting a Hollyland Transmitter/Receiver to Kondor Blue's brilliant MiniLock. 
