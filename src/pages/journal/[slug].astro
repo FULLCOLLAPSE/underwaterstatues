@@ -62,14 +62,21 @@ const description = proseParagraphs(entry.body)[0]?.slice(0, 160);
       }
       const ctl = document.createElement('div');
       ctl.className = 'carousel-ctl cap';
-      ctl.innerHTML = '<button type="button" data-d="-1">Prev</button><span></span><button type="button" data-d="1">Next</button>';
+      const arrow = (d: string) => `<svg viewBox="0 0 32 12" width="32" height="12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="${d}"/></svg>`;
+      ctl.innerHTML = `<span class="arrows"><button type="button" data-d="-1" aria-label="Previous photo">${arrow('M32 6H1M6 1L1 6l5 5')}</button><button type="button" data-d="1" aria-label="Next photo">${arrow('M0 6h31M26 1l5 5-5 5')}</button></span><span class="count"></span>`;
       host.append(ctl);
-      const count = ctl.querySelector('span')!;
+      const count = ctl.querySelector('.count')!;
+      const btns = ctl.querySelectorAll<HTMLButtonElement>('button');
       const idx = () => Math.round(el.scrollLeft / (el.clientWidth + 16));
-      const show = () => { count.textContent = `${idx() + 1} / ${n}`; };
+      const show = () => {
+        const i = idx();
+        count.textContent = `${i + 1} / ${n}`;
+        btns[0].disabled = i <= 0;
+        btns[1].disabled = i >= n - 1;
+      };
       el.addEventListener('scroll', show, { passive: true });
       ctl.addEventListener('click', (e) => {
-        const d = Number((e.target as HTMLElement).dataset.d);
+        const d = Number((e.target as HTMLElement).closest('button')?.dataset.d);
         if (d) el.scrollTo({ left: (idx() + d) * (el.clientWidth + 16), behavior: 'smooth' });
       });
       show();

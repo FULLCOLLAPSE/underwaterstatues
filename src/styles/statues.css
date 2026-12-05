@@ -128,9 +128,13 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose .photos.carousel.size-l, .prose .carousel-wrap.size-l { width: 60%; }
 .prose .carousel-wrap .photos.carousel { margin: 0; }
 .carousel-wrap .carousel-ctl { margin: 12px 0 0; }
-.carousel-ctl { display: flex; gap: 24px; margin: -12px 0 24px; }
-.carousel-ctl button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; color: var(--fg); cursor: pointer; }
-.carousel-ctl button:hover { text-decoration: underline; }
+.carousel-ctl { display: flex; justify-content: space-between; align-items: center; margin: -12px 0 24px; }
+.carousel-ctl .arrows { display: flex; gap: 20px; }
+.carousel-ctl button { background: none; border: 0; padding: 6px 0; color: var(--fg); cursor: pointer; line-height: 0; border-radius: 0; }
+.carousel-ctl button:hover:not(:disabled) { opacity: .55; }
+.carousel-ctl button:disabled { opacity: .2; cursor: default; }
+.carousel-ctl button:focus { outline: none; }
+.carousel-ctl button:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
 .prose::after { content: ""; display: block; clear: both; }
 .prose a { text-decoration: underline; }
 .entry-head { padding: var(--pad); display: flex; flex-direction: column; gap: 16px; }
