@@ -18,6 +18,8 @@
     // Size dropdown: 10% to 100% in steps of 10. Older entries used xs/s/m/l/xl; map them to the nearest step.
     const SIZE_OPTIONS = [10,20,30,40,50,60,70,80,90,100].map((n) => ({ label: n + '%', value: String(n) }));
     const LEGACY = { xs: '30', s: '30', m: '50', l: '60', xl: '80' };
+    const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const unesc = (v) => String(v).replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
     const norm = (v) => LEGACY[v] || v || '50';
 
     CMS.registerEditorComponent({
@@ -26,6 +28,7 @@
       icon: 'image',
       fields: [
         { name: 'image', label: 'Photo', widget: 'image', multiple: false },
+        { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: 'Shown under the photo.' },
         { name: 'alt', label: 'Description (for screen readers)', widget: 'string', required: false },
         { name: 'align', label: 'Placement', widget: 'select', default: 'left',
           options: [
@@ -37,9 +40,16 @@
           options: SIZE_OPTIONS },
       ],
       // No ^…$ anchors: still recognised if it ever ends up mid-sentence.
-      pattern: /<img class="wrap-(left|right|full) size-(\d+|xs|s|m|l|xl)" src="([^"]*)" alt="([^"]*)">/,
-      fromBlock: (m) => ({ align: m[1], size: norm(m[2]), image: m[3], alt: m[4] }),
-      toBlock: (o) => `\n\n<img class="wrap-${o.align || 'left'} size-${norm(o.size)}" src="${o.image || ''}" alt="${(o.alt || '').replace(/"/g, '&quot;')}">\n\n`,
+      pattern: /<(?:img|figure) class="wrap-(left|right|full) size-(\d+|xs|s|m|l|xl)"(?:><img)? src="([^"]*)" alt="([^"]*)">(?:<figcaption>([^<]*)<\/figcaption><\/figure>)?/,
+      fromBlock: (m) => ({ align: m[1], size: norm(m[2]), image: m[3], alt: m[4], caption: unesc(m[5] || '') }),
+      toBlock: (o) => {
+        const alt = (o.alt || '').replace(/"/g, '&quot;');
+        const cls = `wrap-${o.align || 'left'} size-${norm(o.size)}`;
+        const cap = esc(o.caption || '');
+        return cap
+          ? `\n\n<figure class="${cls}"><img src="${o.image || ''}" alt="${alt}"><figcaption>${cap}</figcaption></figure>\n\n`
+          : `\n\n<img class="${cls}" src="${o.image || ''}" alt="${alt}">\n\n`;
+      },
       toPreview: (o) => `<img src="${o.image || ''}" alt="" style="float:${o.align === 'right' ? 'right' : o.align === 'full' ? 'none' : 'left'};width:${o.align === 'full' ? '100%' : norm(o.size) + '%'};margin:4px 16px">`,
     });
 
@@ -51,6 +61,7 @@
       icon: 'photo_library',
       fields: [
         { name: 'images', label: 'Photos', widget: 'image', multiple: true },
+        { name: 'caption', label: 'Caption', widget: 'string', required: false, hint: 'One caption shown under the whole set.' },
         { name: 'align', label: 'Carousel placement', widget: 'select', default: 'full',
           hint: 'Only for the carousel layout.',
           options: [
@@ -69,9 +80,9 @@
           ] },
       ],
       // No ^…$ anchors, lazy match: recognised even if it sits inside a sentence.
-      pattern: /<div class="photos (carousel|cols-[123])(?: wrap-(left|right) size-(\d+|xs|s|m|l|xl))?">(.*?)<\/div>/,
-      fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), align: m[2] || 'full', size: norm(m[3]), images: [...m[4].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
-      toBlock: (o) => `\n\n<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + norm(o.size) : '') : 'cols-' + o.cols}">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>\n\n`,
+      pattern: /<div class="photos (carousel|cols-[123])(?: wrap-(left|right) size-(\d+|xs|s|m|l|xl))?"(?: data-caption="([^"]*)")?>(.*?)<\/div>/,
+      fromBlock: (m) => ({ cols: m[1].replace('cols-', ''), align: m[2] || 'full', size: norm(m[3]), caption: unesc(m[4] || ''), images: [...m[5].matchAll(/src="([^"]*)"/g)].map((x) => x[1]) }),
+      toBlock: (o) => `\n\n<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + norm(o.size) : '') : 'cols-' + o.cols}"${o.caption ? ' data-caption="' + esc(o.caption) + '"' : ''}>${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>\n\n`,
       toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${/^[123]$/.test(o.cols) ? o.cols : 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
     });
   </script>

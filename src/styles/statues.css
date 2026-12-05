@@ -127,6 +127,27 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose img.size-90 { width: 90%; }
 .prose img.size-100 { width: 100%; }
 .prose img.wrap-full { float: none; clear: both; width: 100%; }
+.prose figure { margin: 24px 0; }
+.prose figure img { display: block; margin: 0; width: 100%; height: auto; }
+.prose figure.wrap-left, .prose figure.wrap-right { margin-top: 6px; margin-bottom: 16px; }
+.prose figure.wrap-left { float: left; margin-left: 0; margin-right: 32px; }
+.prose figure.wrap-right { float: right; margin-right: 0; margin-left: 32px; }
+.prose figure.size-10 { width: 10%; }
+.prose figure.size-20 { width: 20%; }
+.prose figure.size-30 { width: 30%; }
+.prose figure.size-40 { width: 40%; }
+.prose figure.size-50 { width: 50%; }
+.prose figure.size-60 { width: 60%; }
+.prose figure.size-70 { width: 70%; }
+.prose figure.size-80 { width: 80%; }
+.prose figure.size-90 { width: 90%; }
+.prose figure.size-100 { width: 100%; }
+.prose figure.wrap-full { float: none; clear: both; width: 100%; margin-left: 0; margin-right: 0; }
+.prose figcaption, .photo-caption { font-size: 12px; line-height: 1.4; margin: 8px 0 0; }
+.photo-caption { margin-bottom: 24px; }
+.carousel-wrap .photo-caption { margin-bottom: 0; }
+.carousel-ctl + .photo-caption { margin-top: -4px; }
+.carousel-wrap .carousel-ctl + .photo-caption { margin-top: 4px; }
 .prose .photos { display: grid; gap: 16px; margin: 24px 0; clear: both; grid-template-columns: 1fr; }
 .prose .photos.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .prose .photos.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -221,4 +242,5 @@ footer.site .links { display: flex; gap: 32px; }
   .prose .photos.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose .photos.carousel.wrap-left, .prose .photos.carousel.wrap-right, .prose .carousel-wrap.wrap-left, .prose .carousel-wrap.wrap-right { float: none; width: 100%; margin: 24px 0; }
   .prose img.wrap-left, .prose img.wrap-right { float: none; width: 100%; margin: 24px 0; }
+  .prose figure.wrap-left, .prose figure.wrap-right { float: none; width: 100%; margin: 24px 0; }
 }

@@ -25,6 +25,14 @@ const description = proseParagraphs(entry.body)[0]?.slice(0, 160);
   </section>
   <script>
     // Prev / next + counter under each photo carousel. Swiping works without this.
+    const addCaption = (after: Element, text: string | null | undefined) => {
+      if (!text) return;
+      const p = document.createElement('p');
+      p.className = 'photo-caption';
+      p.textContent = text;
+      after.after(p);
+    };
+    document.querySelectorAll<HTMLElement>('.photos:not(.carousel)[data-caption]').forEach((el) => addCaption(el, el.dataset.caption));
     document.querySelectorAll<HTMLElement>('.photos.carousel').forEach((el) => {
       // Size the frame to the first photo's shape (clamped), so portrait sets aren't
       // squeezed into a landscape box.
@@ -34,7 +42,7 @@ const description = proseParagraphs(entry.body)[0]?.slice(0, 160);
       };
       if (first) { first.complete ? setRatio() : first.addEventListener('load', setRatio); }
       const n = el.children.length;
-      if (n < 2) return;
+      if (n < 2) { addCaption(el, el.dataset.caption); return; }
       // A wrapped carousel floats as one unit: carousel + controls inside a wrapper.
       const floatCls = [...el.classList].filter((c) => /^(wrap-(left|right)|size-(\d+|xs|s|m|l|xl))$/.test(c));
       let host: HTMLElement = el;
@@ -49,7 +57,8 @@ const description = proseParagraphs(entry.body)[0]?.slice(0, 160);
       ctl.className = 'carousel-ctl cap';
       const arrow = (d: string) => `<svg viewBox="0 0 32 12" width="32" height="12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="${d}"/></svg>`;
       ctl.innerHTML = `<span class="arrows"><button type="button" data-d="-1" aria-label="Previous photo">${arrow('M32 6H1M6 1L1 6l5 5')}</button><button type="button" data-d="1" aria-label="Next photo">${arrow('M0 6h31M26 1l5 5-5 5')}</button></span><span class="count"></span>`;
-      host.append(ctl);
+      if (host === el) el.after(ctl); else host.append(ctl);
+      addCaption(ctl, el.dataset.caption);
       const count = ctl.querySelector('.count')!;
       const btns = ctl.querySelectorAll<HTMLButtonElement>('button');
       const idx = () => Math.round(el.scrollLeft / (el.clientWidth + 16));
