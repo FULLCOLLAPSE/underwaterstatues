@@ -129,7 +129,10 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose .carousel-wrap .photos.carousel { margin: 0; }
 .carousel-wrap .carousel-ctl { margin: 12px 0 0; }
 .carousel-ctl { display: flex; justify-content: space-between; align-items: center; margin: -12px 0 24px; }
-.carousel-ctl .arrows { display: flex; gap: 20px; }
+.carousel-ctl .arrows { display: contents; }
+.carousel-ctl button:first-child { order: 1; }
+.carousel-ctl .count { order: 2; }
+.carousel-ctl button:last-child { order: 3; }
 .carousel-ctl button { background: none; border: 0; padding: 6px 0; color: var(--fg); cursor: pointer; line-height: 0; border-radius: 0; }
 .carousel-ctl button:hover:not(:disabled) { opacity: .55; }
 .carousel-ctl button:disabled { opacity: .2; cursor: default; }
