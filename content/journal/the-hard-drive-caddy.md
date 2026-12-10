@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /journal/the-hard-drive-tray
 title: The Hard Drive Caddy
 date: 2026-12-10
 product: ''
