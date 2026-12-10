@@ -1,0 +1,20 @@
+---
+import { fmtDate } from '../lib/dates';
+// A journal entry on /journal. `lead` is the newest one: photo on the left with as
+// much of the text as fits beside it. The rest stack photo over text, two across,
+// with the text run together and cut at the same number of lines so they line up.
+interface Props { href: string; date: Date; title: string; image?: string; paragraphs: string[]; lead?: boolean }
+const { href, date, title, image, paragraphs, lead = false } = Astro.props;
+const text = lead ? paragraphs : [paragraphs.join(' ').slice(0, 700)];
+---
+<article class:list={['post', { lead, noimg: !image }]}>
+  {image && (
+    <a href={href} class="post-img" tabindex="-1" aria-hidden="true"><img src={image} alt="" loading={lead ? 'eager' : 'lazy'} /></a>
+  )}
+  <div class="post-text">
+    <span class="cap">{fmtDate(date)}</span>
+    <h2><a href={href}>{title}</a></h2>
+    <div class="post-body">{text.map((p) => <p>{p}</p>)}</div>
+    <a href={href} class="more cap" aria-label={`More: ${title}`}>More</a>
+  </div>
+</article>

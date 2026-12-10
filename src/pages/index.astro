@@ -52,6 +52,6 @@ const recent = entries.slice(0, 3);
   <SectionLabel text="Journal" href="/journal" />
   <div class="rule"></div>
   <section class="rows">
-    {recent.map((e) => <JournalRow href={`/journal/${e.id}`} date={e.data.date} title={e.data.title} compact />)}
+    {recent.map((e) => <JournalRow href={`/journal/${e.id}`} date={e.data.date} title={e.data.title} />)}
   </section>
 </Base>

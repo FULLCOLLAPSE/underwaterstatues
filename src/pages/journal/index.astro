@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SectionLabel from '../../components/SectionLabel.astro';
-import JournalRow from '../../components/JournalRow.astro';
+import JournalCard from '../../components/JournalCard.astro';
 import { proseParagraphs } from '../../lib/text';
 
 const entries = (await getCollection('journal', (e) => !e.data.draft))
@@ -14,12 +14,34 @@ function firstImage(body = '') {
   const html = body.match(/<img[^>]+src=["']([^"']+)/i);
   return md?.[1] ?? html?.[1];
 }
+
+const [lead, ...rest] = entries.map((e) => ({
+  href: `/journal/${e.id}`,
+  date: e.data.date,
+  title: e.data.title,
+  image: e.data.cover ?? firstImage(e.body),
+  paragraphs: proseParagraphs(e.body),
+}));
 ---
 <Base title="Journal" description="Notes on designing and making camera-rig hardware.">
   <SectionLabel text="Journal" />
   <div class="rule"></div>
-  <section class="rows">
-    {entries.map((e) => <JournalRow href={`/journal/${e.id}`} date={e.data.date} title={e.data.title} image={e.data.cover ?? firstImage(e.body)} intro={proseParagraphs(e.body)[0]} />)}
-    {entries.length === 0 && <p class="cap" style="padding:20px 0">Nothing yet.</p>}
-  </section>
+  {lead ? <JournalCard {...lead} lead /> : <p class="cap" style="padding:20px var(--pad)">Nothing yet.</p>}
+  {rest.length > 0 && (
+    <>
+      <div class="rule"></div>
+      <section class="posts">
+        {rest.map((e) => <JournalCard {...e} />)}
+      </section>
+    </>
+  )}
+
+  <script>
+    // Fade the end of a preview only when there's more text than fits.
+    const boxes = document.querySelectorAll<HTMLElement>('.post-body');
+    const mark = () => boxes.forEach((b) => b.classList.toggle('fades', b.scrollHeight > b.clientHeight + 2));
+    mark();
+    addEventListener('resize', mark);
+    document.fonts?.ready.then(mark);
+  </script>
 </Base>

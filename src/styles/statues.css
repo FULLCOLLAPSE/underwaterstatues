@@ -86,20 +86,43 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
   padding: 20px 0; border-bottom: 1px solid var(--fg);
 }
 .row .title { font-size: 20px; line-height: 1.2; }
-.entry {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--pad);
-  padding: 24px 0; border-bottom: 1px solid var(--fg);
+
+/* journal index: newest entry beside its photo, the rest two across */
+.posts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px var(--pad); padding: var(--pad) var(--pad) 64px;
 }
-.entry.noimg { grid-template-columns: minmax(0, 720px); }
-.entry-img { display: block; background: #fff; aspect-ratio: 1; }
-.entry-img img { width: 100%; height: 100%; object-fit: contain; }
-.entry-text { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-.entry-top { display: flex; flex-direction: column; gap: 12px; }
-.entry-text h2 { margin: 0; font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
-.entry-text h2 a:hover { text-decoration: none; }
-.entry-text p { font-size: 16px; line-height: 1.5; max-width: 560px; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-.more { align-self: flex-start; }
+.post-img { display: block; background: #fff; aspect-ratio: 15 / 16; }
+.post-img img { width: 100%; height: 100%; object-fit: cover; }
+.post-text { display: flex; flex-direction: column; }
+.post-img + .post-text { padding-top: 28px; }
+.post-text .cap { font-size: 13px; line-height: 1; }
+.post-text h2 { margin: 20px 0 16px; font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.15; letter-spacing: -0.02em; }
+.post-text h2 a:hover { text-decoration: none; }
+.post-body { font-size: clamp(16px, 1.4vw, 21px); line-height: 1.5; }
+.post-body p + p { margin-top: 1em; }
+/* Eased fade to nothing at the end of a preview; --fade is how far up it starts. */
+.post-body.fades {
+  --fade: 7em;
+  --mask: linear-gradient(to top, transparent, rgb(0 0 0 / .14) calc(var(--fade) * .2), rgb(0 0 0 / .42) calc(var(--fade) * .45), rgb(0 0 0 / .78) calc(var(--fade) * .75), #000 var(--fade));
+  -webkit-mask-image: var(--mask); mask-image: var(--mask);
+}
+.posts .post { display: flex; flex-direction: column; }
+.posts .post-text { flex: 1; }
+.posts .post-body { max-height: 6em; overflow: hidden; } /* four lines */
+.posts .post-body.fades { --fade: 5.5em; }
+/* Pinned to the bottom, so it lines up across a row and with the foot of the lead photo. */
+.post-text .more { align-self: flex-end; margin-top: auto; padding-top: 20px; }
 .more:hover { text-decoration: underline; }
+.post.lead {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pad); padding: var(--pad);
+}
+.post.lead.noimg { grid-template-columns: minmax(0, 1fr); }
+/* The photo sets the height; the text fills it and fades out. */
+.post.lead .post-img + .post-text { height: 0; min-height: 100%; padding-top: 0; }
+.post.lead .post-body { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+.post.lead.noimg .post-body { max-height: 15em; }
 
 /* prose pages (journal entry, about, contact) */
 .prose { padding: var(--pad); max-width: 720px; }
@@ -237,7 +260,10 @@ footer.site .links { display: flex; gap: 32px; }
   .cell { border-right: 0; border-bottom: 1px solid var(--fg); }
   .grid3 .cell:last-child { border-bottom: 0; }
   .row { grid-template-columns: 1fr; gap: 8px; }
-  .entry { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .posts, .post.lead { grid-template-columns: minmax(0, 1fr); }
+  .post.lead { gap: 0; padding-bottom: 48px; }
+  .post.lead .post-img + .post-text { height: auto; min-height: 0; padding-top: 28px; }
+  .post.lead .post-body { max-height: 24em; }
   .prose img.float { float: none; width: 100%; margin: 0 0 24px; }
   .prose .photos.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose .photos.carousel.wrap-left, .prose .photos.carousel.wrap-right, .prose .carousel-wrap.wrap-left, .prose .carousel-wrap.wrap-right { float: none; width: 100%; margin: 24px 0; }
