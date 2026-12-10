@@ -1,5 +1,5 @@
 ---
-title: The Hard Drive Tray
+title: The Hard Drive Caddy
 date: 2026-12-10
 product: ''
 featured: false
