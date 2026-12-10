@@ -15,4 +15,4 @@ The Underwater Statues Hard Drive Caddy is closed on three sides to keep a singl
 
 Mounting is available via 6 holes designed for 3/8"-16 flathead screws (2 Included with purchase), spaced one inch on center it gives you plenty of space for a variety of mounting positions to fit your needs.
 
-Made with uber strong PA12 nylon and dyed black, the 1/8" super strong and durable shock cord can be cinched with a single pull of its pull tab gripper.
+Made with uber strong PA12 nylon and dyed black, the 1/8" durable shock cord can be cinched with a single pull of its pull tab gripper and the cord lock keeps it in place.
