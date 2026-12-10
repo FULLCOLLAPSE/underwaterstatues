@@ -1,5 +1,5 @@
 ---
-title: The Hollyland Mount
+title: The Hollyland Adapter
 date: 2026-12-04
 product: hollyland-adapter
 featured: true
@@ -11,7 +11,7 @@ The Hollyland adapter came about – like many Underwater Statues designs – ou
 
 
 
-<figure class="wrap-left size-20"><img src="/images/journal/Hollyland00007.jpg" alt="Hollyland with first party adapter and male side of Kondor Blue MiniLock"><figcaption>This is not a proper solution</figcaption></figure>
+<figure class="wrap-left size-30"><img src="/images/journal/Hollyland00007.jpg" alt="Hollyland with first party adapter and male side of Kondor Blue MiniLock"><figcaption>This is not a proper solution</figcaption></figure>
 
 
 
