@@ -52,7 +52,7 @@ export const GET: APIRoute = async () => {
         create: true,
         slug: '{{slug}}',
         preview_path: 'journal/{{slug}}',
-        summary: '{{title}} — {{date}}{{draft | ternary(" (draft)", "")}}',
+        summary: "{{title}} — {{date}}{{draft | ternary(' (draft)', '')}}",
         sortable_fields: { fields: ['date', 'title'], default: { field: 'date', direction: 'descending' } },
         fields: [
           { name: 'title', label: 'Title', widget: 'string' },
