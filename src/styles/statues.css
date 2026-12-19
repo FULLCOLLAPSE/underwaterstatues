@@ -100,7 +100,9 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .post-text h2 { margin: 20px 0 16px; font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
 .post-text h2 a:hover { text-decoration: none; }
 .post-body { font-size: 16px; line-height: 1.5; }
-.post-body p + p { margin-top: 1em; }
+.post-body > * + * { margin-top: 1em; }
+.post-body ol, .post-body ul { margin-bottom: 0; padding-left: 1.4em; }
+.post-body li + li { margin-top: .25em; }
 /* Eased fade to nothing at the end of a preview; --fade is how far up it starts. */
 .post-body.fades {
   --fade: 7em;
@@ -129,6 +131,8 @@ nav.site { display: flex; gap: 32px; line-height: 1; }
 .prose h1 { font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 24px; }
 .prose h2 { font-weight: 400; font-size: 20px; line-height: 1.2; margin: 40px 0 12px; }
 .prose p { margin: 0 0 1em; font-size: 16px; line-height: 1.5; }
+.prose ol, .prose ul { margin: 0 0 1em; padding-left: 1.4em; font-size: 16px; line-height: 1.5; }
+.prose li + li { margin-top: .25em; }
 .prose img { margin: 24px 0; width: 100%; height: auto; }
 .prose.wide { max-width: none; }
 .prose img.float { float: left; width: 33%; max-width: 640px; margin: 6px 32px 24px 0; }

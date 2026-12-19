@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SectionLabel from '../../components/SectionLabel.astro';
 import JournalCard from '../../components/JournalCard.astro';
-import { proseParagraphs } from '../../lib/text';
+import { previewBlocks } from '../../lib/text';
 
 const entries = (await getCollection('journal', (e) => !e.data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -20,7 +20,7 @@ const [lead, ...rest] = entries.map((e) => ({
   date: e.data.date,
   title: e.data.title,
   image: e.data.cover ?? firstImage(e.body),
-  paragraphs: proseParagraphs(e.body),
+  blocks: previewBlocks(e.body),
 }));
 ---
 <Base title="Journal" description="Notes on designing and making camera-rig hardware.">

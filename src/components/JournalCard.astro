@@ -1,11 +1,12 @@
 ---
 import { fmtDate } from '../lib/dates';
+import type { Block } from '../lib/text';
 // A journal entry on /journal. `lead` is the newest one: photo on the left with as
 // much of the text as fits beside it. The rest stack photo over text, two across,
-// with the text run together and cut at the same number of lines so they line up.
-interface Props { href: string; date: Date; title: string; image?: string; paragraphs: string[]; lead?: boolean }
-const { href, date, title, image, paragraphs, lead = false } = Astro.props;
-const text = lead ? paragraphs : [paragraphs.join(' ').slice(0, 700)];
+// cut at the same height so they line up. Text past the cut fades out.
+interface Props { href: string; date: Date; title: string; image?: string; blocks: Block[]; lead?: boolean }
+const { href, date, title, image, blocks, lead = false } = Astro.props;
+const text = lead ? blocks : blocks.slice(0, 4);
 ---
 <article class:list={['post', { lead, noimg: !image }]}>
   {image && (
@@ -14,7 +15,11 @@ const text = lead ? paragraphs : [paragraphs.join(' ').slice(0, 700)];
   <div class="post-text">
     <span class="cap">{fmtDate(date)}</span>
     <h2><a href={href}>{title}</a></h2>
-    <div class="post-body">{text.map((p) => <p>{p}</p>)}</div>
+    <div class="post-body">{text.map((b) =>
+      b.type === 'p' ? <p>{b.text}</p>
+      : b.type === 'ol' ? <ol start={b.start}>{b.items.map((i) => <li>{i}</li>)}</ol>
+      : <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+    )}</div>
     <a href={href} class="more cap" aria-label={`More: ${title}`}>More</a>
   </div>
 </article>
