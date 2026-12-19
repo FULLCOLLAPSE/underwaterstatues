@@ -86,32 +86,47 @@
       toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${/^[123]$/.test(o.cols) ? o.cols : 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
     });
 
-    // Link button with nothing selected: the editor turns the whole paragraph into the
-    // link and tacks the address onto the end. Instead, ask for the words to show,
-    // type them in at the cursor, select them, then open the editor's own link box.
+    // Link button. The editor sometimes acts on a stale cursor position (after using a
+    // photo block, or when focus has moved), which linked the wrong paragraph and pasted
+    // the text at the top. So before the editor's own link box opens, put the cursor or
+    // selection back exactly where it is on screen. With nothing selected, ask for the
+    // words to show, type them at the cursor and select them first.
     let linkBypass = false;
-    document.addEventListener('click', (e) => {
+    const editorOf = (node) => node && (node.nodeType === 1 ? node : node.parentElement)?.closest('.lexical-root[contenteditable="true"]');
+    const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 20)));
+    const putBack = async (ed, range) => {
+      ed.focus({ preventScroll: true });
+      const s = getSelection();
+      s.removeAllRanges(); s.addRange(range);
+      document.dispatchEvent(new Event('selectionchange'));
+      await tick();
+    };
+    document.addEventListener('click', async (e) => {
       const btn = e.target.closest?.('button[aria-label="Link"]');
       if (!btn || linkBypass) return;
       const sel = getSelection();
-      const ed = sel?.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement)?.closest('[contenteditable="true"]');
-      if (!ed || !sel.isCollapsed) return; // text is selected (or cursor not in the text): normal behaviour
-      if (ed.closest('a') || sel.anchorNode.parentElement?.closest('a')) return; // editing an existing link
+      const range = sel?.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+      const ed = range && editorOf(range.startContainer);
       e.preventDefault(); e.stopImmediatePropagation();
-      const words = (prompt('Text to show for the link:') || '').trim();
-      if (!words) return;
-      ed.focus();
-      document.execCommand('insertText', false, words);
-      setTimeout(() => {
-        const s = getSelection();
-        const node = s.anchorNode, end = s.anchorOffset;
-        if (node?.nodeType === 3 && end >= words.length && node.data.slice(end - words.length, end) === words) {
-          const r = document.createRange();
-          r.setStart(node, end - words.length); r.setEnd(node, end);
-          s.removeAllRanges(); s.addRange(r);
-        }
-        setTimeout(() => { linkBypass = true; btn.click(); linkBypass = false; }, 30);
-      }, 30);
+      if (!ed || editorOf(range.endContainer) !== ed) {
+        alert('Click in the text where the link should go (or highlight the words to link), then press Link.');
+        return;
+      }
+      if (range.collapsed && !range.startContainer.parentElement?.closest('a')) {
+        const words = (prompt('Text to show for the link:') || '').trim();
+        await putBack(ed, range);
+        if (!words) return;
+        document.execCommand('insertText', false, words);
+        await tick();
+        const s = getSelection(), node = s.anchorNode, end = s.anchorOffset;
+        if (!(node?.nodeType === 3 && end >= words.length && node.data.slice(end - words.length, end) === words)) return;
+        const r = document.createRange();
+        r.setStart(node, end - words.length); r.setEnd(node, end);
+        await putBack(ed, r);
+      } else {
+        await putBack(ed, range);
+      }
+      linkBypass = true; btn.click(); linkBypass = false;
     }, true);
   </script>
 </body>
