@@ -19,7 +19,7 @@ The Hard Drive Caddy is made with uber strong PA12 nylon and dyed black, the 1/8
 
 This design went through many iterations since it's initial spark of an idea in which the design had to be one that:
 
-1. Should not be susceptible to unintended spontaneous ejections when moving quickly around set.
+1. Is not susceptible to unintended spontaneous ejections when moving quickly around set.
 2. Adding and removing hard drives from the design should be as straightforward as possible and keep fiddiliness to a minimum.
 3. Securing the drives must be able to be accomplished by a single tug on the shock cord's gripper while being held tight by its spring loaded cord lock.
 4. Easy enough to manufacture that its final retail price was reasonable and affordable.
