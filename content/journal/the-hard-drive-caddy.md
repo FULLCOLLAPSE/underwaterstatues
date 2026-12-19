@@ -13,7 +13,7 @@ Back-ups and duplication are an extremely important and necessary part of an ind
 
 The Underwater Statues Hard Drive Caddy is closed on three sides to keep a single hard drive or those multi stacks securely in place when moving from shot to shot and location to location. It features a single outlet shock cord so you can to quickly fasten that increasingly valuable cargo securely. Its single open end allows for quick easy entry, and gives an open space to attach cables the drives I/O.
 
-Mounting is available via 6 holes designed for 3/8"-16 flathead screws (2 Included with purchase), spaced one inch on center it gives you plenty of space for a variety of mounting positions to fit your needs.
+Mounting is available via 6 holes designed for 3/8"-16 flathead screws (2 Included with purchase), spaced one inch on center which allows a variety of mounting positions to fit your needs.
 
 The Hard Drive Caddy is made with uber strong PA12 nylon and dyed black, the 1/8" durable shock cord can be cinched with a single pull of its pull tab gripper and the spring loaded cord lock keeps it in place.
 
