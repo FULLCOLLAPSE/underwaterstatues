@@ -17,9 +17,13 @@ Mounting is available via 6 holes designed for 3/8"-16 flathead screws (2 Includ
 
 The Hard Drive Caddy is made with uber strong PA12 nylon and dyed black, the 1/8" durable shock cord can be cinched with a single pull of its pull tab gripper and the spring loaded cord lock keeps it in place.
 
-This design went through many iterations since it's initial spark of an idea, the design had to be one that:
+This design went through many iterations since it's initial spark of an idea in which the design had to be one that:
 
-1. The hard drive caddy should not be susceptible to unintended spontaneous ejections when moving quickly around set.
+1. Should not be susceptible to unintended spontaneous ejections when moving quickly around set.
 2. Adding and removing hard drives from the design should be as straightforward as possible and keep fiddiliness to a minimum.
 3. Securing the drives must be able to be accomplished by a single tug on the shock cord's gripper while being held tight by its spring loaded cord lock.
 4. Easy enough to manufacture that its final retail price was reasonable and affordable.
+
+The initial designs got a lot right, but the design–while directionally correct–was not at all elegant in how the shock cord had to be threaded through and over the outer wall of the tray. This caused multiple issues in use. First was friction, the cord rubbing on tray while it wrapped around its top caused enough friction that it was impossible to pull tight in one quick pull. Second was the erratic shock cord paths as it crisscrossed the drive bay. The cord would twist and bend causing its loosened position to be a sea of spaghetti which in turn would result in a tragic fiddiliness score when trying to insert a hard drive. 
+
+On the second iteration of the design some of the friction was addressed by eliminating the initial run of the shock cord, but this introduced complexity by needing to find an acceptable solution aesthetically to terminating the cord ends, BUT got rid of the unnecessary initial straight run of the cord.
