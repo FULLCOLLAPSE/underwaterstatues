@@ -85,6 +85,34 @@
       toBlock: (o) => `\n\n<div class="photos ${(o.cols || 'carousel') === 'carousel' ? 'carousel' + (o.align === 'left' || o.align === 'right' ? ' wrap-' + o.align + ' size-' + norm(o.size) : '') : 'cols-' + o.cols}"${o.caption ? ' data-caption="' + esc(o.caption) + '"' : ''}>${[].concat(o.images || []).map((src) => `<img src="${src}" alt="">`).join('')}</div>\n\n`,
       toPreview: (o) => `<div style="display:grid;gap:8px;grid-template-columns:repeat(${/^[123]$/.test(o.cols) ? o.cols : 2},1fr)">${[].concat(o.images || []).map((src) => `<img src="${src}" alt="" style="width:100%">`).join('')}</div>`,
     });
+
+    // Link button with nothing selected: the editor turns the whole paragraph into the
+    // link and tacks the address onto the end. Instead, ask for the words to show,
+    // type them in at the cursor, select them, then open the editor's own link box.
+    let linkBypass = false;
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest?.('button[aria-label="Link"]');
+      if (!btn || linkBypass) return;
+      const sel = getSelection();
+      const ed = sel?.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement)?.closest('[contenteditable="true"]');
+      if (!ed || !sel.isCollapsed) return; // text is selected (or cursor not in the text): normal behaviour
+      if (ed.closest('a') || sel.anchorNode.parentElement?.closest('a')) return; // editing an existing link
+      e.preventDefault(); e.stopImmediatePropagation();
+      const words = (prompt('Text to show for the link:') || '').trim();
+      if (!words) return;
+      ed.focus();
+      document.execCommand('insertText', false, words);
+      setTimeout(() => {
+        const s = getSelection();
+        const node = s.anchorNode, end = s.anchorOffset;
+        if (node?.nodeType === 3 && end >= words.length && node.data.slice(end - words.length, end) === words) {
+          const r = document.createRange();
+          r.setStart(node, end - words.length); r.setEnd(node, end);
+          s.removeAllRanges(); s.addRange(r);
+        }
+        setTimeout(() => { linkBypass = true; btn.click(); linkBypass = false; }, 30);
+      }, 30);
+    }, true);
   </script>
 </body>
 </html>
