@@ -1,5 +1,5 @@
-// Products come from Big Cartel's public feed at build time.
-// If the feed is unreachable (store in maintenance, trial ended, network), the
+// Products come from Shopify's public Storefront API at build time (no key needed).
+// If it is unreachable (store not open yet, no products, network), the
 // placeholders below keep the site building — nothing on the site hard-depends on it.
 
 export interface Product {
@@ -12,7 +12,8 @@ export interface Product {
   soldOut: boolean;
 }
 
-export const STORE_SUBDOMAIN = 'justin-6900';
+// Only used here, while the site builds. Visitors never see this address.
+const SHOPIFY_API = 'https://underwaterstatues.myshopify.com/api/2026-10/graphql.json';
 export const STORE_URL = 'https://store.underwaterstatues.com';
 
 const PLACEHOLDERS: Product[] = [
@@ -26,37 +27,52 @@ function finish(p: { permalink: string; name: string; price: number; image: stri
   return {
     ...p,
     soldOut: p.soldOut ?? false,
-    priceLabel: p.soldOut ? 'Sold out' : `$${Math.round(p.price)}`,
-    url: `${STORE_URL}/product/${p.permalink}`,
+    priceLabel: p.soldOut ? 'Sold out' : `$${Number.isInteger(p.price) ? p.price : p.price.toFixed(2)}`,
+    url: `${STORE_URL}/products/${p.permalink}`,
   };
 }
+
+// Newest first. Photos come back as JPG.
+const QUERY = `{
+  products(first: 50, sortKey: CREATED_AT, reverse: true) {
+    nodes {
+      handle
+      title
+      availableForSale
+      priceRange { minVariantPrice { amount } }
+      featuredImage { url(transform: { maxWidth: 1600, preferredContentType: JPG }) }
+    }
+  }
+}`;
 
 let cache: Product[] | null = null;
 
 export async function getProducts(): Promise<Product[]> {
   if (cache) return cache;
   try {
-    const res = await fetch(`https://api.bigcartel.com/${STORE_SUBDOMAIN}/products.json`, {
-      headers: { accept: 'application/json' },
+    const res = await fetch(SHOPIFY_API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ query: QUERY }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) throw new Error(`feed ${res.status}`);
-    const raw = (await res.json()) as any[];
-    const live = raw
-      .filter((p) => p.status === 'active' || p.status === 'sold-out')
-      .map((p) =>
+    if (!res.ok) throw new Error(`Shopify ${res.status}`);
+    const json = (await res.json()) as any;
+    if (json.errors?.length) throw new Error(`Shopify: ${json.errors[0].message}`);
+    const live: Product[] = json.data.products.nodes
+      .map((p: any) =>
         finish({
-          permalink: p.permalink,
-          name: p.name,
-          price: Number(p.price ?? p.default_price ?? 0),
-          image: p.images?.[0]?.url ?? '',
-          soldOut: p.status === 'sold-out' || (p.options?.length > 0 && p.options.every((o: any) => o.sold_out)),
+          permalink: p.handle,
+          name: p.title,
+          price: Number(p.priceRange.minVariantPrice.amount),
+          image: p.featuredImage?.url ?? '',
+          soldOut: !p.availableForSale,
         }),
       )
-      .filter((p) => p.image);
+      .filter((p: Product) => p.image);
     if (live.length === 0) throw new Error('feed empty');
     cache = live;
-    console.log(`[products] ${live.length} from Big Cartel`);
+    console.log(`[products] ${live.length} from Shopify`);
   } catch (e) {
     console.warn(`[products] using placeholders — ${(e as Error).message}`);
     cache = PLACEHOLDERS;

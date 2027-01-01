@@ -1,5 +1,5 @@
-// { "<big-cartel-permalink>": "https://www.underwaterstatues.com/journal/<slug>" }
-// Read by the Big Cartel product page to show "Read about the design".
+// { "<shopify-handle>": "https://www.underwaterstatues.com/journal/<slug>" }
+// Read by the Shopify product page to show "Read about the design".
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 

@@ -1,5 +1,5 @@
 // Config for the /admin editor (Sveltia CMS), generated at build time so the
-// Product dropdown lists whatever is live in Big Cartel on the last build.
+// Product dropdown lists whatever is live in Shopify on the last build.
 // Output is JSON, which is valid YAML.
 import type { APIRoute } from 'astro';
 import { getProducts } from '../../lib/products';
