@@ -1,0 +1,14 @@
+{%- assign site = settings.main_site | default: 'https://www.underwaterstatues.com' -%}
+<header class="site">
+  <a href="{{ site }}/" aria-label="{{ 'general.home' | t }}" class="hdrlink">{% render 'wordmark' %}</a>
+  <nav class="site cap">
+    <a href="{{ routes.root_url }}"{% if request.page_type != 'cart' %} aria-current="page"{% endif %}>{{ 'general.store' | t }}</a>
+    <a href="{{ site }}/journal">{{ 'general.journal' | t }}</a>
+    <a href="{{ site }}/about">{{ 'general.about' | t }}</a>
+    <a href="{{ routes.cart_url }}"{% if request.page_type == 'cart' %} aria-current="page"{% endif %}>{{ 'general.cart' | t }}{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a>
+  </nav>
+</header>
+<div class="rule"></div>
+{% schema %}
+{ "name": "Header", "settings": [] }
+{% endschema %}

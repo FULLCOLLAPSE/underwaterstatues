@@ -1,0 +1,9 @@
+{
+  "general": { "store": "Store", "journal": "Journal", "about": "About", "cart": "Cart", "instagram": "Instagram", "contact": "Contact", "terms": "Terms", "home": "Underwater Statues home", "skip": "Skip to content", "pages": "Pages", "previous": "Previous", "next": "Next", "not_found": "That page isn't here." },
+  "store": { "empty": "Nothing here yet." },
+  "product": { "add": "Add to cart", "sold_out": "Sold out", "journal": "Read about the design" },
+  "cart": { "empty": "Your cart is empty.", "back": "Back to the store", "remove": "Remove", "remove_item": "Remove {{ title }}", "qty": "Qty", "subtotal": "Subtotal", "update": "Update", "checkout": "Checkout", "note": "Shipping and tax are calculated at checkout." },
+  "search": { "title": "Search", "none": "No products found." },
+  "password": { "owner": "Owner", "label": "Password", "enter": "Enter" },
+  "gift_card": { "left": "Balance" }
+}

@@ -1,0 +1,13 @@
+{%- assign site = settings.main_site | default: 'https://www.underwaterstatues.com' -%}
+<div class="rule"></div>
+<footer class="site cap">
+  <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+  <div class="links">
+    {% if settings.instagram != blank %}<a href="{{ settings.instagram }}" rel="me">{{ 'general.instagram' | t }}</a>{% endif %}
+    <a href="{{ site }}/contact">{{ 'general.contact' | t }}</a>
+    <a href="{{ site }}/terms">{{ 'general.terms' | t }}</a>
+  </div>
+</footer>
+{% schema %}
+{ "name": "Footer", "settings": [] }
+{% endschema %}

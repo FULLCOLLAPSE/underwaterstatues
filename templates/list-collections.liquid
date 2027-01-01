@@ -1,0 +1,5 @@
+<section class="label cap"><h1 class="plain">{{ 'general.store' | t }}</h1></section>
+<section class="rows">
+  <div class="rule"></div>
+  {%- for collection in collections -%}<p class="empty"><a href="{{ collection.url }}">{{ collection.title }}</a></p>{%- endfor -%}
+</section>

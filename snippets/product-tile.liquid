@@ -1,0 +1,24 @@
+{% doc %}
+  Photo, hairline, name and price.
+  @param {product} product
+  @param {boolean} [eager] - load the photo right away
+{% enddoc %}
+<a href="{{ product.url }}" class="cell tile">
+  {%- if product.featured_image -%}
+    {%- liquid
+      assign alt = product.featured_image.alt | default: product.title
+      assign load = 'lazy'
+      if eager
+        assign load = 'eager'
+      endif
+    -%}
+    {{ product.featured_image | image_url: width: 1600 | image_tag: widths: '600, 1000, 1600', sizes: '(max-width: 720px) 100vw, 33vw', alt: alt, loading: load }}
+  {%- else -%}
+    <span class="noimg"></span>
+  {%- endif -%}
+  <div class="rule"></div>
+  <div class="meta">
+    <span>{{ product.title }}</span>
+    <span>{% if product.available %}{{ product.price | money_without_trailing_zeros }}{% if product.price_varies %}+{% endif %}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span>
+  </div>
+</a>

@@ -1,0 +1,61 @@
+{%- liquid
+  assign site = settings.main_site | default: 'https://www.underwaterstatues.com'
+  assign current = product.selected_or_first_available_variant
+-%}
+<section class="label cap"><a href="{{ routes.root_url }}">{{ 'general.store' | t }}{% render 'chevron' %}</a></section>
+<section class="pdp">
+  <div class="cell pdp-images">
+    {%- for image in product.images -%}
+      {%- unless forloop.first -%}<div class="rule"></div>{%- endunless -%}
+      {%- liquid
+        assign alt = image.alt | default: product.title
+        assign load = 'lazy'
+        if forloop.first
+          assign load = 'eager'
+        endif
+      -%}
+      {{ image | image_url: width: 2000 | image_tag: widths: '700, 1000, 1600, 2000', sizes: '(max-width: 720px) 100vw, 60vw', alt: alt, loading: load }}
+    {%- endfor -%}
+  </div>
+  <div class="pdp-info">
+    <div class="pdp-sticky">
+      <h1>{{ product.title }}</h1>
+      <p class="pdp-price" data-price aria-live="polite">{% if current.available %}{{ current.price | money_without_trailing_zeros }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</p>
+
+      {%- if product.available -%}
+        {%- form 'product', product, class: 'pdp-form' -%}
+          {%- if product.has_only_default_variant -%}
+            <input type="hidden" name="id" value="{{ current.id }}">
+          {%- else -%}
+            <label class="cap" for="variant">{{ product.options | join: ' / ' }}</label>
+            <select id="variant" name="id" data-variants required>
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}" data-price="{{ variant.price | money_without_trailing_zeros | strip_html | escape }}"{% if variant == current %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }}{% unless variant.available %} — {{ 'product.sold_out' | t }}{% endunless %}</option>
+              {%- endfor -%}
+            </select>
+          {%- endif -%}
+          {%- if form.errors -%}<div class="error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <button type="submit" class="button cap">{{ 'product.add' | t }}</button>
+          {%- if section.settings.fast_checkout -%}{{ form | payment_button }}{%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+
+      {%- if product.description != blank -%}
+        <div class="rule"></div>
+        <div class="pdp-desc">{{ product.description }}</div>
+      {%- endif -%}
+
+      <a class="pdp-journal cap" data-journal="{{ product.handle }}" data-map="{{ site }}/journal/products.json" href="{{ site }}/journal" hidden>{{ 'product.journal' | t }}</a>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script src="{{ 'product.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "fast_checkout", "label": "Show a buy-now button under Add to cart", "info": "Needs payments set up.", "default": false }
+  ]
+}
+{% endschema %}

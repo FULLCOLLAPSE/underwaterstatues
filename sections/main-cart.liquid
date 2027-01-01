@@ -1,0 +1,32 @@
+<section class="label cap"><h1 class="plain">{{ 'general.cart' | t }}</h1></section>
+{%- if cart.item_count == 0 -%}
+  <section class="rows"><div class="rule"></div><p class="cap empty">{{ 'cart.empty' | t }} <a class="u" href="{{ routes.root_url }}">{{ 'cart.back' | t }}</a></p></section>
+{%- else -%}
+  <form method="post" action="{{ routes.cart_url }}" class="cart">
+    <div class="rule"></div>
+    {%- for item in cart.items -%}
+      <div class="cart-row">
+        <a href="{{ item.url }}" class="cart-img">{% if item.image %}{{ item.image | image_url: width: 300 | image_tag: alt: item.product.title, loading: 'lazy' }}{% endif %}</a>
+        <div class="cart-name">
+          <a href="{{ item.url }}">{{ item.product.title }}</a>
+          {%- unless item.product.has_only_default_variant -%}<span class="cap">{{ item.variant.title }}</span>{%- endunless -%}
+          <a class="u cap" href="{{ item.url_to_remove }}" aria-label="{{ 'cart.remove_item' | t: title: item.product.title }}">{{ 'cart.remove' | t }}</a>
+        </div>
+        <label class="cart-qty"><span class="cap">{{ 'cart.qty' | t }}</span><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric"></label>
+        <span class="cart-price">{{ item.final_line_price | money }}</span>
+      </div>
+    {%- endfor -%}
+    <div class="cart-foot">
+      <span class="cap">{{ 'cart.subtotal' | t }}</span>
+      <span class="cart-total">{{ cart.total_price | money }}</span>
+    </div>
+    <div class="cart-actions">
+      <button type="submit" name="update" class="button ghost cap">{{ 'cart.update' | t }}</button>
+      <button type="submit" name="checkout" class="button cap">{{ 'cart.checkout' | t }}</button>
+    </div>
+    <p class="cart-note cap">{{ 'cart.note' | t }}</p>
+  </form>
+{%- endif -%}
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

@@ -1,0 +1,7 @@
+[
+  { "name": "theme_info", "theme_name": "Underwater Statues", "theme_version": "1.0.0", "theme_author": "Underwater Statues", "theme_documentation_url": "https://www.underwaterstatues.com", "theme_support_url": "https://www.underwaterstatues.com/contact" },
+  { "name": "Links", "settings": [
+    { "type": "text", "id": "main_site", "label": "Main site address", "default": "https://www.underwaterstatues.com", "info": "No slash at the end. Journal, About, Contact and Terms link here." },
+    { "type": "text", "id": "instagram", "label": "Instagram link", "default": "https://instagram.com/Underwater_Statues" }
+  ] }
+]

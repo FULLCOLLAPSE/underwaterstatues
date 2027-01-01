@@ -1,0 +1,8 @@
+{% layout 'password' %}
+<main class="maint">
+  {% render 'wordmark' %}
+  <h1 class="plain">{{ gift_card.initial_value | money }}</h1>
+  <p>{{ gift_card.code | format_code }}</p>
+  <p class="cap">{{ 'gift_card.left' | t }} {{ gift_card.balance | money }}</p>
+  <p><a class="button cap" href="{{ shop.url }}">{{ 'general.store' | t }}</a></p>
+</main>

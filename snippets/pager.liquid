@@ -1,0 +1,11 @@
+{% doc %}
+  Previous / next links.
+  @param {paginate} paginate
+{% enddoc %}
+{%- if paginate.pages > 1 -%}
+  <nav class="pager cap" aria-label="{{ 'general.pages' | t }}">
+    {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
+    <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+    {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{%- endif -%}
+  </nav>
+{%- endif -%}

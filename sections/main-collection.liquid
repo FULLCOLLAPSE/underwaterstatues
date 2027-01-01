@@ -1,0 +1,22 @@
+{% paginate collection.products by 24 %}
+  <section class="label cap"><h1 class="plain">{% if collection.handle == 'all' %}{{ 'general.store' | t }}{% else %}{{ collection.title }}{% endif %}{% render 'chevron' %}</h1></section>
+  {%- if collection.products.size > 0 -%}
+    <section class="grid3">
+      {%- for product in collection.products -%}
+        {%- liquid
+          assign eager = false
+          if forloop.index <= 3
+            assign eager = true
+          endif
+          render 'product-tile', product: product, eager: eager
+        -%}
+      {%- endfor -%}
+    </section>
+    {% render 'pager', paginate: paginate %}
+  {%- else -%}
+    <section class="rows"><div class="rule"></div><p class="cap empty">{{ 'store.empty' | t }}</p></section>
+  {%- endif -%}
+{% endpaginate %}
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}
